@@ -1,8 +1,8 @@
-#include <iostream>
 #include <SDL.h>
 #include <SDL_image.h>
 #include <glm/glm.hpp>
 #include "Game.h"
+#include "../Logger/Logger.h"
 
 Game::Game()
 	: isRunning(false), window(nullptr), renderer(nullptr), width(1200), height(700), previousFrameTime(0)
@@ -18,7 +18,7 @@ void Game::Initialize()
 {
 	if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
 	{
-		std::cerr << "Failed to initialize SDL!" << std::endl;
+		Logger::LogError("Failed to initialize SDL!");
 		return;
 	}
 
@@ -26,7 +26,7 @@ void Game::Initialize()
 
 	if (!window)
 	{
-		std::cerr << "Failed to create SDL window!" << std::endl;
+		Logger::LogError("Failed to create SDL window!");
 		return;
 	}
 
@@ -34,7 +34,7 @@ void Game::Initialize()
 
 	if (!renderer)
 	{
-		std::cerr << "Failed to create SDL renderer!" << std::endl;
+		Logger::LogError("Failed to create SDL renderer!");
 		return;
 	}
 

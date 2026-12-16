@@ -1,11 +1,11 @@
-#include <iostream>
-#include "Game.h"
+#include "./Game/Game.h"
+#include "./Logger/Logger.h"
 
 int main(int argc, char* argv[])
 {
-	std::cout << "Hello, PrimitiveEngine! ;)" << std::endl;
+	Logger::Log("Hello, PrimitiveEngine! ;)");
 
-	Game game;
+	Game game(1200, 800);
 
 	game.Initialize();
 	game.Run();
